@@ -213,11 +213,31 @@
       card.addEventListener('click', () => api.navigate(detailView(p)));
       grid.appendChild(card);
     });
+    settleVideos(grid);
     const shown = list.filter(p => matches(p, q)).length;
     api.setStatus(`${shown} project${shown === 1 ? '' : 's'}`);
   }
 
   /* ---------------- Project detail ---------------- */
+  /* Buttons for whatever the project has: a live site, a repo, or neither. */
+  function projectLinks(p) {
+    const links = [];
+    if (p.live) links.push(`<a class="detail-btn primary" href="${p.live}" target="_blank" rel="noopener noreferrer">${I.external()} Open the live site</a>`);
+    if (p.repo) {
+      links.push(`<a class="detail-btn${p.live ? '' : ' primary'}" href="${p.repo}" target="_blank" rel="noopener noreferrer">${I.github()} View on GitHub</a>`);
+      links.push(`<a class="detail-btn" href="${p.repo}#readme" target="_blank" rel="noopener noreferrer">${I.external()} Read the docs</a>`);
+    }
+    if (!links.length) links.push('<span class="detail-note">Source code isn\'t public yet</span>');
+    return links.join('');
+  }
+
+  /* Card and page videos autoplay muted; people who ask for less motion get
+     the poster frame and can press play themselves. */
+  function settleVideos(root) {
+    if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.querySelectorAll('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+  }
+
   function detailView(p) {
     return {
       title: `${p.title} - My Projects`,
@@ -226,7 +246,7 @@
         const page = shell(api);
         const watch = el('div', 'watch', `
           <div class="watch-main">
-            <div class="detail-hero">${p.thumb()}</div>
+            <div class="detail-hero">${p.thumb('hero')}</div>
             <h1 class="watch-title">${p.title}</h1>
             <div class="watch-row">
               <span class="watch-owner">
@@ -234,8 +254,7 @@
                 <span class="watch-who"><span class="watch-name">${profile.fullName}</span><span class="watch-badge">${p.badge}</span></span>
               </span>
               <span class="watch-actions">
-                <a class="detail-btn primary" href="${p.repo}" target="_blank" rel="noopener noreferrer">${I.github()} View on GitHub</a>
-                <a class="detail-btn" href="${p.repo}#readme" target="_blank" rel="noopener noreferrer">${I.external()} Read the docs</a>
+                ${projectLinks(p)}
               </span>
             </div>
             <div class="watch-desc">
@@ -254,7 +273,7 @@
         const next = watch.querySelector('.watch-next');
         projects.filter(o => o.id !== p.id).forEach((o) => {
           const item = el('button', 'next-item', `
-            <span class="next-thumb">${o.thumb()}</span>
+            <span class="next-thumb">${o.thumb('small')}</span>
             <span class="next-text"><span class="next-title">${o.title}</span><span class="next-sub">${o.views} &bull; ${o.age}</span></span>`);
           item.addEventListener('click', () => api.navigate(detailView(o)));
           next.appendChild(item);
@@ -262,6 +281,7 @@
 
         page.appendChild(watch);
         root.appendChild(page);
+        settleVideos(page);
         api.setStatus(p.tagline);
       }
     };

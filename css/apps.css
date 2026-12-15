@@ -162,6 +162,8 @@ a.side-row:hover span:last-child { text-decoration: underline; }
 .card-thumb svg,
 .card-thumb .thumb-photo { width: 100%; height: 100%; display: block; }
 .thumb-photo { object-fit: cover; }
+.thumb-video { background: #000; }
+.detail-hero .thumb-video { object-fit: contain; }
 .card-badge {
   position: absolute; right: 8px; bottom: 8px; padding: 2px 6px; border-radius: 4px;
   font-size: 13px; font-weight: 500; background: rgba(0,0,0,.8); color: #fff;
@@ -216,6 +218,7 @@ a.side-row:hover span:last-child { text-decoration: underline; }
 .proj.is-light .detail-btn:hover { filter: brightness(.94); }
 .detail-btn.primary { background: var(--p-text); color: var(--p-bg); }
 .detail-btn svg { width: 17px; height: 17px; }
+.detail-note { align-self: center; font-size: 13px; color: var(--p-text2); }
 .watch-desc { background: var(--p-bg3); border-radius: 12px; padding: 12px 14px 16px; font-size: 14px; line-height: 1.55; }
 .watch-desc-meta { font-weight: 600; margin-bottom: 8px; }
 .watch-desc-stack { color: var(--p-text2); font-weight: 400; }

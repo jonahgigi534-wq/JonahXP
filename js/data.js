@@ -6,15 +6,27 @@
   const photo = (src, alt, pos) => () =>
     `<img class="thumb-photo" src="${src}" alt="${alt}" loading="lazy" draggable="false" style="object-position:${pos}">`;
 
-  const thumbPdf = photo(
-    'assets/projects/pdf-pilot.webp',
-    'PDF Pilot editing a one-page PDF that reads Gone are the days of paying for Adobe Acrobat, with the tool list on the left and a page thumbnail',
-    'center 20%');
+  /* Screen recordings. `mode` is where the thumbnail is drawn: on a card it
+     plays muted on a loop, on the project page it also gets controls, and in
+     the small "More projects" list it is just the poster frame. */
+  const video = (src, poster, label) => (mode) => {
+    if (mode === 'small') {
+      return `<img class="thumb-photo" src="${poster}" alt="${label}" loading="lazy" draggable="false">`;
+    }
+    const controls = mode === 'hero' ? ' controls' : '';
+    return `<video class="thumb-photo thumb-video" src="${src}" poster="${poster}" aria-label="${label}"
+      muted loop playsinline autoplay preload="metadata"${controls}></video>`;
+  };
 
-  const thumbHelios = photo(
-    'assets/projects/helios.webp',
-    'Helios dashboard: a world map with the auroral oval in green, the night side shaded, and a 75% chance of a G1 geomagnetic storm in the next 24 hours',
-    'center 72%');
+  const thumbSift = video(
+    'assets/projects/sift-demo.mp4',
+    'assets/projects/sift-poster.jpg',
+    'Sift demo: searching a drive for helios, an exact phrase, a wildcard and a folder, then browsing into a project');
+
+  const thumbFireBridge = video(
+    'assets/projects/firebridge-intro.mp4',
+    'assets/projects/firebridge-poster.jpg',
+    "FireBridge intro: Here's the deal, satellites have watched fires since 2000, then the page burns away to a globe");
 
   const thumbWifi = photo(
     'assets/projects/csi-presence.webp',
@@ -23,58 +35,55 @@
 
   const projects = [
     {
-      id: 'pdf-pilot',
-      title: 'PDF Pilot',
-      tagline: 'Offline desktop PDF editor for Windows 11',
+      id: 'sift',
+      title: 'Sift',
+      tagline: 'Find any file on a Windows PC as fast as you type',
       category: 'apps',
       badge: 'Desktop app',
-      meta: 'Electron · JavaScript',
-      views: '3.4K views', age: '2 months ago',
-      repo: 'https://github.com/jonahgigi534-wq/PDF-Pilot',
-      thumb: thumbPdf,
+      meta: 'Python · Win32 · WebView2',
+      views: '4.1K views', age: '1 month ago',
+      repo: null,
+      thumb: thumbSift,
       summary: [
-        'A free, open-source PDF editor for Windows 11. Think Adobe Acrobat, minus the license keys, subscriptions, accounts and cloud.',
-        'Everything runs on your own machine. There is no telemetry and editing never touches the network, so it all works on a laptop with the WiFi off. The app is MIT-licensed, and every dependency is MIT or Apache.'
+        'Sift finds any file on a Windows PC from part of its name. It keeps a list of every file name on your local and USB drives, so results show up as you type, and it works fully offline. Nothing about your files leaves the computer.',
+        "It can also stand in for File Explorer. Double-click a folder or press Win+E and it opens in Sift, with tabs, Windows' own right-click menu, and drag, drop, copy and paste that work with Explorer and other apps."
       ],
       features: [
-        'Text editing with font matching against the source document',
-        'OCR for scanned pages, which get denoised, straightened and upscaled first',
-        'Highlights, sticky notes and freehand drawing',
-        'Build forms or fill them in',
-        'Visual digital signatures',
-        'Page operations: rotate, merge, split, compress and redact',
-        'PDF to Word conversion, if LibreOffice is installed',
-        'Full undo and redo, and it updates itself from GitHub releases by downloading only what changed'
+        'Results as you type: every name sits in one compact table, so a search is a single pass over bytes instead of a loop over millions of strings',
+        'Search by exact phrase, wildcard, file type (ext:pdf,docx) or folder (docs\\day)',
+        'Watches drives for new and renamed files, and rechecks USB drives daily so they can still be safely ejected',
+        'Opens folders and drives in place of File Explorer, with tabs, history and the real Windows right-click menu',
+        "Copying and moving use Windows' own progress and replace-this-file dialogs",
+        'Waits by the clock so it opens instantly, and installs per user with no admin rights'
       ],
-      stack: ['Electron', 'Node.js 20+', 'PDF.js', 'pdf-lib', '@cantoo/pdf-lib', 'PaddleOCR', 'ONNX Runtime', 'LibreOffice (optional)'],
-      notes: 'OCR runs as a separate Python process. The editor itself stays light, and most of it works fine without OCR installed.'
+      stack: ['Python 3.12', 'Win32 APIs (ctypes)', 'WebView2 / pywebview', 'HTML, CSS, JavaScript', 'PyInstaller', 'Inno Setup'],
+      notes: "Sift only searches file names, never what is inside files. The installer isn't signed yet, so Windows warns about it on first run. The demo video runs on a made-up drive, not a real one."
     },
     {
-      id: 'helios',
-      title: 'Helios: Solar Weather Predictor',
-      tagline: 'Self-training solar flare forecasting from live NOAA data',
+      id: 'firebridge',
+      title: 'FireBridge: NASA Space Apps',
+      tagline: 'One consistent fire record from 2001 to today, joining two generations of NASA satellites',
       category: 'ml',
-      badge: 'Machine learning',
-      meta: 'Python · FastAPI · scikit-learn',
-      views: '2.1K views', age: '1 month ago',
-      repo: 'https://github.com/jonahgigi534-wq/solar_weather_predictor',
-      thumb: thumbHelios,
+      badge: 'NASA Space Apps',
+      meta: 'Python · DuckDB · FastAPI · D3',
+      views: '6.2K views', age: '1 month ago',
+      repo: 'https://github.com/jonahgigi534-wq/NASA-SPACEAPPS-VIIRS',
+      live: 'https://firebridge.graycliff-49f97f4e.northcentralus.azurecontainerapps.io',
+      thumb: thumbFireBridge,
       summary: [
-        'Helios forecasts solar flares and retrains itself as new data comes in. It learns from magnetic-field data, reads current solar activity from live NOAA measurements, and gives flare probabilities 12, 24 and 48 hours ahead, with a separate warning for X-class flares.',
-        'The tricky part is that the model trains on SHARP magnetic parameters, but the live feed is X-ray flux, and one cannot stand in for the other. So Helios runs three separate forecasts, each on the kind of data it was built for, and combines them at the end.'
+        'Built for NASA Space Apps 2026, on the challenge Harmonization of MODIS and VIIRS Hot Spots. Satellites have mapped active fires for over 20 years, but the record is split: MODIS from 2000, VIIRS from 2012. VIIRS sees smaller fires, so on our test years it reports about 7.6 times as many hotspots as MODIS Aqua for the same fires. Put end to end, fire looks like it exploded in 2012. It did not. The instrument changed.',
+        'FireBridge translates VIIRS counts into MODIS-equivalent hotspots with quantile mapping, learned from 2012 to 2018 when both satellites flew the same orbit, separately for each region, land-cover type and day or night. On that one record, a web app shows a burning calendar for any area you draw, fire on a map, the fire season, the worst years and how this month compares with normal.'
       ],
       features: [
-        "Three forecasts combined into one: a SHARP-trained ML model, an X-ray flux nowcast, and NOAA's own forecast for each active region",
-        'HistGradientBoosting classifier on 24 SHARP magnetic parameters',
-        'Isotonic calibration, plus balanced sample weights because big flares are rare',
-        'A validation split with no leakage between training and test; TSS of about 0.77 on smoke-test data',
-        'Live data is cached, and when a feed goes down it falls back to long-run averages',
-        'A dashboard with the current forecast and live GOES X-ray flux',
-        'World maps of HF radio blackout and the auroral oval, flat or on a 3D globe',
-        'A separate model for the chance of a G1 or stronger geomagnetic storm in the next 24 hours'
+        'On test years 2019 to 2026 the harmonized record reaches R² 0.9855 with -0.88% bias, where raw VIIRS scores R² -60.32',
+        'Checked on NOAA-20, a satellite never used in fitting: R² 0.988',
+        'A burning calendar of hotspots per month or week since 2001, with missing data shown as missing, never as zero',
+        'Fire clusters ranked against every cluster since 2001, plus an unusual-right-now list from a live FIRMS feed refreshed hourly',
+        'Shareable links, a one-page printable briefing, and downloads as CSV, GeoJSON and KML',
+        'NASA data: FIRMS MODIS C6.1, VIIRS 375 m C2 (S-NPP, NOAA-20, NOAA-21) and MODIS land cover MCD12Q1'
       ],
-      stack: ['Python', 'FastAPI', 'scikit-learn', 'SWAN-SF dataset', 'NOAA GOES X-ray flux', 'HTML/JS dashboard'],
-      notes: 'Training and live prediction use different data on purpose. The model learns from magnetograms, but the live feed only has X-ray flux, so each forecast sticks to the data it was trained on.'
+      stack: ['Python', 'pandas', 'DuckDB', 'Parquet', 'FastAPI', 'Leaflet', 'D3', 'Chart.js', 'Azure Container Apps'],
+      notes: "Hotspots are detections of active fire at the moment a satellite passes over, not burned area, and clouds and smoke hide some fires. The Amazon is the weakest region: its monthly error is higher than a single global ratio's, even though the total comes out closer."
     },
     {
       id: 'csi-presence',
@@ -84,7 +93,7 @@
       badge: 'Embedded / RF',
       meta: 'ESP32-S3 · C · Python · React',
       views: '5.8K views', age: '3 weeks ago',
-      repo: 'https://github.com/jonahgigi534-wq/DensePoseWithWifiRadioWaves',
+      repo: 'https://github.com/jonahgigi534-wq/CSI_prescence_detection',
       thumb: thumbWifi,
       summary: [
         'Your WiFi router is always sending out radio waves, and they bounce off everything in the room, you included, a bit like ripples in water. This system reads the Channel State Information (CSI) from those signals to work out where a person is. No camera, and nothing to wear.',
@@ -117,8 +126,8 @@
     email: 'jonahgigi534@gmail.com',
     linkedin: '',
     about: [
-      'I build desktop apps, machine-learning systems and embedded hardware, usually start to finish. I like projects where the hard part is actually hard: editing PDFs with no cloud behind them, forecasting solar flares without the model peeking at the answers, finding people in a room with nothing but WiFi.',
-      'Most of what I make is open source under MIT. I like software that works without an account or a subscription, and everything below runs on your own computer.',
+      'I build desktop apps, data tools and embedded hardware, usually start to finish. I like projects where the hard part is actually hard: finding any file on a PC before you finish typing, stitching two generations of NASA fire satellites into one fair record, finding people in a room with nothing but WiFi.',
+      'Most of what I make is open source. I like software that works without an account or a subscription.',
       'Each repo says plainly what works and what does not. A forecast or a sensor reading is only useful if you know how far to trust it.'
     ],
     /* About Me side cards. `glyph` keys into apps.js GLYPHS; `tile` is
