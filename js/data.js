@@ -45,9 +45,9 @@
       repo: null,
       thumb: thumbSift,
       summary: [
-        "The File Explorer Windows has been using for decades has a fundamental problem that, until now, had no simple fix: it can't reliably find your files. Its search only looks where Windows has chosen to index, so whole folders quietly drop out of the results. Search anywhere else and you wait for a full scan of the drive, which took 327 seconds on our test PC.",
-        "Sift starts from the other end. It keeps its own list of every file name on your local and USB drives, so results appear while you're still typing. Across 1.9 million files, a search comes back in about a tenth of a second. On the same drive it found 13 times as many matching files as File Explorer's indexed search, and ran 2.3 times faster. It works fully offline, and nothing about your files ever leaves the computer.",
-        "Finding the file is only half the job, so Sift can take over from File Explorer too. Double-click a folder or press Win+E and it opens in Sift, with tabs, Windows' own right-click menu, and drag, drop, copy and paste that work with Explorer and every other app."
+        "The File Explorer Windows has been using for decades has a fundamental problem that up until now has had no simple fix: search barely works. It only looks in the folders Windows decided to index, so a lot of your files just never show up. If you want it to check everything, you're stuck waiting on a full scan of the drive. On my PC that took 327 seconds.",
+        "So I built Sift. It keeps a list of every file name on your drives, USB ones included, and shows results as you type. My PC has about 1.9 million files and a search takes around a tenth of a second. Next to File Explorer's search, it found 13 times more of the files I was looking for and was 2.3 times faster. It all runs offline, so nothing about your files leaves your computer.",
+        "I didn't want to bounce between two apps either, so Sift can replace File Explorer. Double-click a folder or hit Win+E and it opens in Sift instead, with tabs, the normal Windows right-click menu, and drag and drop and copy and paste that still work with everything else."
       ],
       features: [
         'Results as you type: every name sits in one compact table, so a search is a single pass over bytes instead of a loop over millions of strings',
