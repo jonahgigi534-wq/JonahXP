@@ -28,27 +28,28 @@
       ${list ? bullets(list) : ''}
     </div>`;
 
-  function pageMarkup(r) {
-    const contact = r.contact.map(c =>
-      `<a href="${esc(c.href)}" target="_blank" rel="noopener noreferrer">${GLYPH[c.icon] || ''}<span>${esc(c.text)}</span></a>`).join('');
-    const projects = r.projects.map(p => `
+  const SECTION_BODY = {
+    entries: (items) => items.map(e => entry(e.name, e.right, e.sub, e.subRight, e.bullets)).join(''),
+    list: (items) => `<ul class="rs-cols">${items.map(c => `<li>${esc(c)}</li>`).join('')}</ul>`,
+    projects: (items) => items.map(p => `
       <div class="rs-entry">
         <div class="rs-line"><span><strong>${esc(p.name)}</strong> | <em>${esc(p.tech)}</em></span><strong>${esc(p.when)}</strong></div>
         ${bullets(p.bullets)}
-      </div>`).join('');
-    const skills = r.skills.map(s => `<div><strong>${esc(s.label)}</strong>: ${esc(s.items)}</div>`).join('');
+      </div>`).join(''),
+    skills: (items) => `<div class="rs-skills">${items.map(s => `<div><strong>${esc(s.label)}</strong>: ${esc(s.items)}</div>`).join('')}</div>`
+  };
 
+  function pageMarkup(r) {
+    const contact = r.contact.map(c =>
+      `<a href="${esc(c.href)}" target="_blank" rel="noopener noreferrer">${GLYPH[c.icon] || ''}<span>${esc(c.text)}</span></a>`).join('');
     return `
       <article class="rs-page">
         <header class="rs-head">
           <h1 class="rs-name">${esc(r.name)}</h1>
+          <div class="rs-location">${esc(r.location)}</div>
           <div class="rs-contact">${contact}</div>
         </header>
-        ${section('Education', r.education.map(e => entry(e.name, e.right, e.sub, e.subRight)).join(''))}
-        ${section('Relevant Coursework', `<ul class="rs-cols">${r.coursework.map(c => `<li>${esc(c)}</li>`).join('')}</ul>`)}
-        ${section('Experience', r.experience.map(x => entry(x.name, x.when, x.role, x.place, x.bullets)).join(''))}
-        ${section('Projects', projects)}
-        ${section('Technical Skills', `<div class="rs-skills">${skills}</div>`)}
+        ${r.sections.map(sec => section(sec.title, SECTION_BODY[sec.kind](sec.items))).join('')}
       </article>`;
   }
 

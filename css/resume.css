@@ -17,6 +17,7 @@
 
 .rs-head { text-align: center; margin-bottom: 6px; }
 .rs-name { margin: 0; font-size: 38px; font-weight: 400; font-variant: small-caps; letter-spacing: .5px; line-height: 1.05; }
+.rs-location { font-size: 13.4px; }
 .rs-contact { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 16px; font-size: 13.4px; margin-top: 4px; }
 .rs-contact a { display: inline-flex; align-items: center; gap: 5px; color: inherit; text-decoration: none; }
 .rs-contact a span { text-decoration: underline; text-underline-offset: 2px; }
