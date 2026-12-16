@@ -28,12 +28,46 @@
     'assets/projects/firebridge-poster.jpg',
     "FireBridge intro: Here's the deal, satellites have watched fires since 2000, then the page burns away to a globe");
 
+  const thumbContractorFlow = video(
+    'assets/projects/contractorflow-tour.mp4',
+    'assets/projects/contractorflow-poster.jpg',
+    'A scroll through contractor-flow.org: We turn ad clicks into booked jobs for contractors, how it works, client results, the process and the FAQ');
+
   const thumbWifi = photo(
     'assets/projects/csi-presence.webp',
     'CSI Presence Detection dashboard: two sensor nodes online, motion intensity, heart rate and breathing readouts, and a 3D room grid with a detected person',
     'center 62%');
 
   const projects = [
+    {
+      id: 'contractorflow',
+      title: 'ContractorFlow',
+      tagline: 'My agency: ads and an AI texting assistant that book estimates for contractors',
+      category: 'business',
+      badge: 'My agency',
+      meta: 'Lead gen · AI appointment setting',
+      views: '3.4K views', age: '2 weeks ago',
+      repo: null,
+      live: 'https://contractor-flow.org/',
+      liveLabel: 'Visit contractor-flow.org',
+      links: [{ label: 'Book a call', href: 'https://roofing.contractor-flow.org/' }],
+      thumb: thumbContractorFlow,
+      headings: { features: 'What we do', stack: "Who it's for", notes: 'Getting started' },
+      summary: [
+        "ContractorFlow is my agency. We help roofers, HVAC companies and other home-service contractors turn ad clicks into booked jobs.",
+        "Most contractors I talk to don't have a lead problem, they have a speed problem. Someone fills out a form at 9pm, nobody gets back to them until the next afternoon, and by then they've already booked with whoever answered first. So we handle both ends. We run the ads, and then FlowAI, our AI texting assistant, replies to every lead in under a minute, asks about the job, the budget and the timeline, and puts the estimate on the contractor's calendar. Nights and weekends included.",
+        "A lot of agencies stop once they've handed over the lead. We go by how many appointments actually get booked, since that's what the contractor cares about."
+      ],
+      features: [
+        'Ads on Facebook, Instagram, Google Search and Local Services, aimed at the towns a contractor actually works in',
+        'The creative too: short videos, on-site and drone shoots, and new hooks tested every month',
+        'FlowAI texts each new lead within seconds, qualifies them and books the estimate, then sends reminders so fewer people no-show',
+        'A CRM set up for the trades, with follow-up for old leads and review requests once the job is done',
+        'It books straight into Google Calendar, Outlook or the CRM a contractor already uses'
+      ],
+      stack: ['Roofing', 'Siding', 'Gutters', 'Windows', 'HVAC', 'Solar', 'Remodeling', 'Painting'],
+      notes: "It starts with a free 20-minute call. From there we look at where a contractor's leads are getting lost, then build and launch everything in about two weeks. There are no long contracts, and pricing depends on the service area and how many jobs they want. The video is a scroll through the live site."
+    },
     {
       id: 'sift',
       title: 'Sift',
@@ -116,7 +150,8 @@
     { id: 'all', label: 'All', icon: 'gAll' },
     { id: 'ml', label: 'Machine learning', icon: 'gBrain' },
     { id: 'apps', label: 'Applications', icon: 'gApp' },
-    { id: 'hardware', label: 'Hardware', icon: 'gChip' }
+    { id: 'hardware', label: 'Hardware', icon: 'gChip' },
+    { id: 'business', label: 'Business', icon: 'gBriefcase' }
   ];
 
   const profile = {

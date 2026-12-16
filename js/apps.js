@@ -222,7 +222,10 @@
   /* Buttons for whatever the project has: a live site, a repo, or neither. */
   function projectLinks(p) {
     const links = [];
-    if (p.live) links.push(`<a class="detail-btn primary" href="${p.live}" target="_blank" rel="noopener noreferrer">${I.external()} Open the live site</a>`);
+    if (p.live) links.push(`<a class="detail-btn primary" href="${p.live}" target="_blank" rel="noopener noreferrer">${I.external()} ${p.liveLabel || 'Open the live site'}</a>`);
+    (p.links || []).forEach((l) => {
+      links.push(`<a class="detail-btn" href="${l.href}" target="_blank" rel="noopener noreferrer">${I.external()} ${l.label}</a>`);
+    });
     if (p.repo) {
       links.push(`<a class="detail-btn${p.live ? '' : ' primary'}" href="${p.repo}" target="_blank" rel="noopener noreferrer">${I.github()} View on GitHub</a>`);
       links.push(`<a class="detail-btn" href="${p.repo}#readme" target="_blank" rel="noopener noreferrer">${I.external()} Read the docs</a>`);
@@ -244,6 +247,7 @@
       address: `https://www.myprojects.com/${p.id}`,
       render(root, api) {
         const page = shell(api);
+        const heads = { features: 'What it does', stack: 'Built with', notes: 'Worth knowing', ...p.headings };
         const watch = el('div', 'watch', `
           <div class="watch-main">
             <div class="detail-hero">${p.thumb('hero')}</div>
@@ -260,11 +264,11 @@
             <div class="watch-desc">
               <div class="watch-desc-meta">${p.views}&nbsp;&nbsp;${p.age}&nbsp;&nbsp;<span class="watch-desc-stack">${p.meta}</span></div>
               ${p.summary.map(s => `<p>${s}</p>`).join('')}
-              <h2>What it does</h2>
+              <h2>${heads.features}</h2>
               <ul class="detail-list">${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
-              <h2>Built with</h2>
+              <h2>${heads.stack}</h2>
               <div class="detail-stack">${p.stack.map(s => `<span class="detail-tag">${s}</span>`).join('')}</div>
-              <h2>Worth knowing</h2>
+              <h2>${heads.notes}</h2>
               <p>${p.notes}</p>
             </div>
           </div>

@@ -108,6 +108,7 @@
   const gAll = () => wrap('0 0 24 24', `<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>`);
   const gChip = () => wrap('0 0 24 24', `<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 7h10v10H7zM9.5 3v4M14.5 3v4M9.5 17v4M14.5 17v4M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/>`);
   const gBrain = () => wrap('0 0 24 24', `<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4a3 3 0 00-3 3 3 3 0 00-2 5.2A3 3 0 009 18a3 3 0 003 2 3 3 0 003-2 3 3 0 002-5.8A3 3 0 0015 7a3 3 0 00-3-3zM12 4v16"/>`);
+  const gBriefcase = () => wrap('0 0 24 24', `<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2zM9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/>`);
   const gApp = () => wrap('0 0 24 24', `<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6a2 2 0 012-2h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 9h18"/>`);
 
   const power = () => wrap('0 0 24 24', `<circle cx="12" cy="12" r="10" fill="#e2521a" stroke="#fff" stroke-width="1.4"/><path d="M12 6.5v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M8 9a5.5 5.5 0 108 0" stroke="#fff" stroke-width="2.1" fill="none" stroke-linecap="round"/>`);
@@ -198,6 +199,6 @@
     closeX, arrow, go, minGlyph, maxGlyph, restoreGlyph, closeGlyph,
     trayNet, trayShield, trayInfo, traySpeaker, traySpeakerOff, restart,
     github, linkedin, mailSmall, external,
-    gAll, gChip, gBrain, gApp, power, logoff
+    gAll, gChip, gBrain, gApp, gBriefcase, power, logoff
   };
 })();
