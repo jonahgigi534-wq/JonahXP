@@ -44,7 +44,7 @@
       title: 'ContractorFlow',
       tagline: 'My agency: ads and an AI texting assistant that book estimates for contractors',
       category: 'business',
-      badge: 'My agency',
+      badge: 'My advertising agency',
       meta: 'Lead gen · AI appointment setting',
       views: '3.4K views', age: '2 weeks ago',
       repo: null,
