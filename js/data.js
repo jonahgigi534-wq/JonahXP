@@ -42,7 +42,7 @@
     {
       id: 'contractorflow',
       title: 'ContractorFlow',
-      tagline: 'My agency: ads and an AI texting assistant that book estimates for contractors',
+      tagline: "The advertising agency I run, and the hardest thing I've ever done",
       category: 'business',
       badge: 'My advertising agency',
       meta: 'Lead gen · AI appointment setting',
@@ -50,23 +50,22 @@
       repo: null,
       live: 'https://contractor-flow.org/',
       liveLabel: 'Visit contractor-flow.org',
-      links: [{ label: 'Book a call', href: 'https://roofing.contractor-flow.org/' }],
       thumb: thumbContractorFlow,
-      headings: { features: 'What we do', stack: "Who it's for", notes: 'Getting started' },
+      headings: { features: "What it's taught me", stack: "What I've had to learn", notes: 'Where it is now' },
       summary: [
-        "ContractorFlow is my agency. We help roofers, HVAC companies and other home-service contractors turn ad clicks into booked jobs.",
-        "Most contractors I talk to don't have a lead problem, they have a speed problem. Someone fills out a form at 9pm, nobody gets back to them until the next afternoon, and by then they've already booked with whoever answered first. So we handle both ends. We run the ads, and then FlowAI, our AI texting assistant, replies to every lead in under a minute, asks about the job, the budget and the timeline, and puts the estimate on the contractor's calendar. Nights and weekends included.",
-        "A lot of agencies stop once they've handed over the lead. We go by how many appointments actually get booked, since that's what the contractor cares about."
+        "ContractorFlow is the advertising agency I run. On paper it gets roofers and other contractors more booked jobs. For me it's a big piece of my life, and the hardest thing I've ever done.",
+        "Nobody tells you how much of starting a business is hearing no. Contractors who'd been burned by agencies before had no reason to trust some kid on the phone, and plenty of them hung up on me. Some campaigns spent money and brought nothing back, and I had to tell people who'd trusted me with their budget that it didn't work. Most of it happened around school, late at night, on days I'd have rather been doing anything else.",
+        "It's also been the single greatest teacher I've ever had. No class has taught me as much as having someone's livelihood depend on whether my work actually works. It taught me how to sell, how to write, how to read the numbers honestly, and how to keep going on the weeks when nothing seemed to move."
       ],
       features: [
-        'Ads on Facebook, Instagram, Google Search and Local Services, aimed at the towns a contractor actually works in',
-        'The creative too: short videos, on-site and drone shoots, and new hooks tested every month',
-        'FlowAI texts each new lead within seconds, qualifies them and books the estimate, then sends reminders so fewer people no-show',
-        'A CRM set up for the trades, with follow-up for old leads and review requests once the job is done',
-        'It books straight into Google Calendar, Outlook or the CRM a contractor already uses'
+        "How to take a no without taking it personally, and still ask for the next call",
+        "To say out loud what went wrong, early, before anyone has to find it",
+        "People buy from someone they trust. The pitch matters a lot less than I thought",
+        "How to run my own time when nobody is checking on me",
+        "Most of the job is the boring part: following up, showing up, doing what I said I'd do"
       ],
-      stack: ['Roofing', 'Siding', 'Gutters', 'Windows', 'HVAC', 'Solar', 'Remodeling', 'Painting'],
-      notes: "It starts with a free 20-minute call. From there we look at where a contractor's leads are getting lost, then build and launch everything in about two weeks. There are no long contracts, and pricing depends on the service area and how many jobs they want. The video is a scroll through the live site."
+      stack: ['Sales', 'Copywriting', 'Paid ads', 'Video editing', 'Automation', 'Customer service', 'Bookkeeping'],
+      notes: "I'm still building it. It's nowhere near finished, and neither am I. The video is a scroll through the site."
     },
     {
       id: 'sift',
