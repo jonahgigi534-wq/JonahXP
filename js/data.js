@@ -51,22 +51,16 @@
       live: 'https://contractor-flow.org/',
       liveLabel: 'Visit contractor-flow.org',
       thumb: thumbContractorFlow,
-      headings: { features: "What it's taught me", stack: "What I've had to learn", notes: 'Where it is now' },
+      headings: { notes: '' },
       summary: [
         "ContractorFlow is the advertising agency I run. On paper it gets roofers and other contractors more booked jobs. For me it's a big piece of my life, and the hardest thing I've ever done.",
         "Nobody tells you how much of starting a business is hearing no. Contractors who'd been burned by agencies before had no reason to trust some kid on the phone, and plenty of them hung up on me. Some campaigns spent money and brought nothing back, and I had to tell people who'd trusted me with their budget that it didn't work. Most of it happened around school, late at night, on days I'd have rather been doing anything else.",
         "It's also been the single greatest teacher I've ever had. No class has taught me as much as having someone's livelihood depend on whether my work actually works. It taught me how to sell, how to read the numbers honestly, and how to keep going on the weeks when nothing seemed to move.",
         "The biggest thing it taught me is that the skill with the best return you can have is persuasive writing, the kind that actually reaches another person. Every ad, every text and every cold email comes down to whether the person reading it feels like you get them. One good sentence has done more for this business than any software I've used."
       ],
-      features: [
-        "How to take a no without taking it personally, and still ask for the next call",
-        "To say out loud what went wrong, early, before anyone has to find it",
-        "People buy from someone they trust. The pitch matters a lot less than I thought",
-        "How to run my own time when nobody is checking on me",
-        "Most of the job is the boring part: following up, showing up, doing what I said I'd do"
-      ],
-      stack: ['Sales', 'Copywriting', 'Paid ads', 'Video editing', 'Automation', 'Customer service', 'Bookkeeping'],
-      notes: "I'm still building it. It's nowhere near finished, and neither am I. The video is a scroll through the site."
+      features: [],
+      stack: [],
+      notes: "This here stands as a testament to what I believe to be my single greatest achievement."
     },
     {
       id: 'sift',

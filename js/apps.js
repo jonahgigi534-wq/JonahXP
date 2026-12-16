@@ -264,11 +264,11 @@
             <div class="watch-desc">
               <div class="watch-desc-meta">${p.views}&nbsp;&nbsp;${p.age}&nbsp;&nbsp;<span class="watch-desc-stack">${p.meta}</span></div>
               ${p.summary.map(s => `<p>${s}</p>`).join('')}
-              <h2>${heads.features}</h2>
-              <ul class="detail-list">${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
-              <h2>${heads.stack}</h2>
-              <div class="detail-stack">${p.stack.map(s => `<span class="detail-tag">${s}</span>`).join('')}</div>
-              <h2>${heads.notes}</h2>
+              ${p.features.length ? `<h2>${heads.features}</h2>
+              <ul class="detail-list">${p.features.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
+              ${p.stack.length ? `<h2>${heads.stack}</h2>
+              <div class="detail-stack">${p.stack.map(s => `<span class="detail-tag">${s}</span>`).join('')}</div>` : ''}
+              ${heads.notes ? `<h2>${heads.notes}</h2>` : ''}
               <p>${p.notes}</p>
             </div>
           </div>
